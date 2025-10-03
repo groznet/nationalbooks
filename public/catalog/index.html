@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru" x-data="{ mobileOpen: false }" class="scroll-smooth">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Каталог — NationalBooks</title>
+    <meta name="description" content="Каталог книг: поиск, сортировка и просмотр карточек книг.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>📚</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <meta name="color-scheme" content="light dark">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc', 400: '#818cf8',
+                500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 800: '#3730a3', 900: '#312e81'
+              }
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="min-h-dvh bg-white text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 border-b border-slate-200/60 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:border-slate-800/60 dark:bg-slate-950/70">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex h-16 items-center justify-between">
+                <!-- Brand -->
+                <a href="/" class="flex items-center gap-2 font-semibold tracking-tight text-slate-900 dark:text-white">
+                    <span class="inline-flex h-8 w-8 items-center justify-center rounded bg-brand-600 text-white">NB</span>
+                    <span class="text-lg">NationalBooks</span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden items-center gap-6 text-sm font-medium md:flex">
+                    <a href="/" class="text-slate-700 hover:text-brand-600 dark:text-slate-300">Главная</a>
+                    <a href="/catalog" class="text-brand-700 dark:text-brand-400">Каталог</a>
+                    <a href="/about" class="text-slate-700 hover:text-brand-600 dark:text-slate-300">О нас</a>
+                    <a href="/blog" class="text-slate-700 hover:text-brand-600 dark:text-slate-300">Блог</a>
+                    <a href="/faq" class="text-slate-700 hover:text-brand-600 dark:text-slate-300">FAQ</a>
+                    <a href="/contact" class="text-slate-700 hover:text-brand-600 dark:text-slate-300">Контакты</a>
+                </nav>
+
+                <!-- Right CTA -->
+                <div class="hidden items-center gap-2 md:flex">
+                    <a href="mailto:info@nationalbooks.ru" class="rounded-md border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:text-slate-200 dark:hover:bg-slate-900">Написать нам</a>
+                    <a href="/catalog" class="rounded-md bg-brand-600 px-3 py-1.5 text-sm font-semibold text-white shadow hover:bg-brand-700">Перейти в каталог</a>
+                </div>
+
+                <!-- Mobile toggle -->
+                <button @click="mobileOpen = !mobileOpen" class="inline-flex items-center justify-center rounded-md p-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 md:hidden dark:text-slate-300 dark:hover:bg-slate-900" aria-label="Открыть меню">
+                    <svg x-show="!mobileOpen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-6 w-6"><path fill-rule="evenodd" d="M3.75 5.25a.75.75 0 0 1 .75-.75h15a.75.75 0 0 1 0 1.5h-15a.75.75 0 0 1-.75-.75Zm0 6a.75.75 0 0 1 .75-.75h15a.75.75 0 0 1 0 1.5h-15a.75.75 0 0 1-.75-.75Zm.75 5.25a.75.75 0 0 0 0 1.5h15a.75.75 0 0 0 0-1.5h-15Z" clip-rule="evenodd"/></svg>
+                    <svg x-show="mobileOpen" x-cloak xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-6 w-6"><path fill-rule="evenodd" d="M5.47 5.47a.75.75 0 0 1 1.06 0L12 10.94l5.47-5.47a.75.75 0 1 1 1.06 1.06L13.06 12l5.47 5.47a.75.75 0 1 1-1.06 1.06L12 13.06l-5.47 5.47a.75.75 0 0 1-1.06-1.06L10.94 12 5.47 6.53a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd"/></svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div x-show="mobileOpen" x-transition x-cloak class="md:hidden">
+            <nav class="space-y-1 border-t border-slate-200/80 bg-white px-4 py-3 dark:border-slate-800/60 dark:bg-slate-950">
+                <a href="/" class="block rounded px-3 py-2 text-slate-800 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-900">Главная</a>
+                <a href="/catalog" class="block rounded px-3 py-2 text-brand-700 dark:text-brand-400">Каталог</a>
+                <a href="/about" class="block rounded px-3 py-2 text-slate-800 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-900">О нас</a>
+                <a href="/blog" class="block rounded px-3 py-2 text-slate-800 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-900">Блог</a>
+                <a href="/faq" class="block rounded px-3 py-2 text-slate-800 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-900">FAQ</a>
+                <a href="/contact" class="block rounded px-3 py-2 text-slate-800 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-900">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="py-10">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="mb-6 items-end justify-between gap-4 sm:flex">
+                <div>
+                    <h1 class="text-2xl font-bold tracking-tight">Каталог</h1>
+                    <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Поиск и сортировка карточек книг.</p>
+                </div>
+                <div class="mt-4 flex flex-col gap-3 sm:mt-0 sm:flex-row sm:items-center">
+                    <div class="relative">
+                        <input id="search" type="search" class="w-72 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:border-slate-800 dark:bg-slate-900" placeholder="Поиск по названию или описанию..." />
+                        <div class="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-slate-400">⌕</div>
+                    </div>
+                    <select id="sort" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 dark:border-slate-800 dark:bg-slate-900">
+                        <option value="title-asc">Название: А → Я</option>
+                        <option value="title-desc">Название: Я → А</option>
+                        <option value="comments-desc">Отзывы: больше → меньше</option>
+                        <option value="comments-asc">Отзывы: меньше → больше</option>
+                    </select>
+                    <select id="perPage" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 dark:border-slate-800 dark:bg-slate-900">
+                        <option value="12">12 / стр.</option>
+                        <option value="24" selected>24 / стр.</option>
+                        <option value="48">48 / стр.</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mb-4 text-sm text-slate-600 dark:text-slate-400">
+                Найдено: <span id="results-count" class="font-semibold text-slate-900 dark:text-slate-200">0</span>
+            </div>
+
+            <div id="catalog-grid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-live="polite">
+                <template id="skeleton-template">
+                    <div class="animate-pulse overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+                        <div class="h-32 bg-slate-100 dark:bg-slate-800"></div>
+                        <div class="space-y-3 p-4">
+                            <div class="h-4 w-3/4 rounded bg-slate-100 dark:bg-slate-800"></div>
+                            <div class="h-3 w-full rounded bg-slate-100 dark:bg-slate-800"></div>
+                            <div class="h-3 w-2/3 rounded bg-slate-100 dark:bg-slate-800"></div>
+                            <div class="h-8 w-28 rounded bg-slate-100 dark:bg-slate-800"></div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <div id="empty-state" class="mt-8 hidden rounded-md border border-slate-200 bg-white p-6 text-center text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">Ничего не найдено. Измените запрос или фильтры.</div>
+            <div id="catalog-error" class="mt-6 hidden rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-700 dark:border-red-900/40 dark:bg-red-950/40 dark:text-red-300"></div>
+
+            <nav id="pagination" class="mt-8 flex items-center justify-center gap-2"></nav>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 bg-white py-12 dark:border-slate-800 dark:bg-slate-950">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                <div>
+                    <div class="flex items-center gap-2 font-semibold"><span class="inline-flex h-8 w-8 items-center justify-center rounded bg-brand-600 text-white">NB</span> NationalBooks</div>
+                    <p class="mt-3 text-sm text-slate-600 dark:text-slate-400">Национальный книжный каталог. Книги, искусство, живопись, рисунки.</p>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-200">Навигация</h3>
+                    <ul class="mt-3 space-y-2 text-sm">
+                        <li><a class="text-slate-600 hover:text-brand-700 dark:text-slate-400" href="/">Главная</a></li>
+                        <li><a class="text-slate-600 hover:text-brand-700 dark:text-slate-400" href="/catalog">Каталог</a></li>
+                        <li><a class="text-slate-600 hover:text-brand-700 dark:text-slate-400" href="/about">О нас</a></li>
+                        <li><a class="text-slate-600 hover:text-brand-700 dark:text-slate-400" href="/blog">Блог</a></li>
+                        <li><a class="text-slate-600 hover:text-brand-700 dark:text-slate-400" href="/faq">FAQ</a></li>
+                        <li><a class="text-slate-600 hover:text-brand-700 dark:text-slate-400" href="/contact">Контакты</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-200">Контакты</h3>
+                    <ul class="mt-3 space-y-2 text-sm">
+                        <li><span class="text-slate-600 dark:text-slate-400">📱 +7 (800) 123-45-67</span></li>
+                        <li><a class="text-slate-600 hover:text-brand-700 dark:text-slate-400" href="mailto:info@nationalbooks.ru">info@nationalbooks.ru</a></li>
+                        <li><a class="text-slate-600 hover:text-brand-700 dark:text-slate-400" href="https://t.me/nationalbooks" target="_blank" rel="noopener">Telegram @nationalbooks</a></li>
+                        <li><span class="text-slate-600 dark:text-slate-400">📍 ул. Примерная, 123. Грозный, Чечня</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-200">Соцсети</h3>
+                    <div class="mt-3 flex flex-wrap gap-2 text-sm">
+                        <a class="rounded-md border border-slate-200 px-3 py-1.5 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-900" href="#">Instagram</a>
+                        <a class="rounded-md border border-slate-200 px-3 py-1.5 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-900" href="#">VK</a>
+                        <a class="rounded-md border border-slate-200 px-3 py-1.5 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-900" href="#">YouTube</a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-10 border-t border-slate-200 pt-6 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">© <span x-text="new Date().getFullYear()"></span> NationalBooks — Все права защищены</div>
+        </div>
+    </footer>
+
+    <script src="/assets/js/catalog.js"></script>
+</body>
+</html>
+
