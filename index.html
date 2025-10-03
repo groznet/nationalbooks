@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National Books: Книжный каталог — Скоро</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;700&family=Roboto:wght@400&display=swap" rel="stylesheet">
+    <style>
+        /* === Переменные для цветовой палитры === */
+        :root {
+            --color-primary: #192A56; /* Темно-синий, доверие */
+            --color-secondary: #FFC312; /* Золотисто-желтый, акцент */
+            --color-background: #F8F4E3; /* Светло-бежевый/кремовый, "старая бумага" */
+            --color-text: #333333; /* Темный текст */
+        }
+
+        /* === Общие стили и сброс === */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-text);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        /* === Стили контейнера === */
+        .container {
+            max-width: 800px;
+            padding: 40px 20px;
+            border: 2px solid var(--color-primary);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            background-color: white; /* Фон для контраста внутри */
+            border-radius: 8px;
+        }
+
+        /* === Стили заголовков === */
+        .header-logo {
+            font-family: 'Merriweather', serif; /* Более "книжный" шрифт для названия */
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .header-tagline {
+            font-size: 1.2rem;
+            color: var(--color-text);
+            margin-top: 0;
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--color-secondary);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        /* === Стили основного сообщения === */
+        .message-title {
+            font-size: 2.5rem;
+            color: var(--color-secondary);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .message-text {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        /* === Стили формы подписки (плейсхолдер) === */
+        .subscribe-form {
+            margin-top: 40px;
+        }
+
+        .subscribe-input {
+            padding: 12px 15px;
+            width: 70%;
+            max-width: 300px;
+            border: 1px solid var(--color-primary);
+            border-radius: 4px 0 0 4px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .subscribe-button {
+            padding: 12px 20px;
+            background-color: var(--color-primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 0 4px 4px 0;
+            font-size: 1rem;
+            font-weight: 700;
+            transition: background-color 0.3s ease;
+        }
+
+        .subscribe-button:hover {
+            background-color: #122146; /* Немного темнее */
+        }
+
+        /* === Стили футера === */
+        .footer-text {
+            margin-top: 50px;
+            font-size: 0.9rem;
+            color: #777777;
+        }
+
+        /* Адаптивность для маленьких экранов */
+        @media (max-width: 600px) {
+            .header-logo {
+                font-size: 2.5rem;
+            }
+            .message-title {
+                font-size: 1.8rem;
+            }
+            .subscribe-input, .subscribe-button {
+                width: 100%;
+                margin: 5px 0;
+                border-radius: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <header>
+            <div class="header-logo">National Books</div>
+            <div class="header-tagline">Книжный каталог нового поколения</div>
+        </header>
+
+        <main>
+            <div class="message-title">Сайт скоро будет готов!</div>
+            <p class="message-text">
+                Мы работаем над созданием самого полного и удобного **электронного каталога** книг. 
+                Совсем скоро вы сможете погрузиться в мир литературы и найти именно то, что искали. 
+                Мы объединяем тысячи изданий и авторов в одном месте.
+            </p>
+
+            <p>
+                Будьте первыми, кто узнает об открытии! Оставьте свою почту:
+            </p>
+            <form class="subscribe-form" action="#" method="post">
+                <input 
+                    type="email" 
+                    class="subscribe-input" 
+                    placeholder="Ваш e-mail" 
+                    required
+                >
+                <button type="submit" class="subscribe-button">
+                    Подписаться
+                </button>
+            </form>
+        </main>
+
+        <footer>
+            <p class="footer-text">
+                &copy; 2025 National Books. Все права защищены.
+            </p>
+        </footer>
+    </div>
+
+</body>
+</html>
